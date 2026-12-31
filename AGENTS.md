@@ -20,7 +20,7 @@ Data flow: `mod/` (UE4SS Lua, in the game) → `%LOCALAPPDATA%\AcrSteerLock\stat
 
 A limit set inside the wheel's current position can stop the force feedback until the base is reconnected.
 
-- Every write goes through `Controller`, which waits for standstill and a centred wheel, and saves the original stop before the first write.
+- Every write goes through `Controller`, which waits until the wheel is less than half way to the new stop, and saves the original stop before the first write.
 - Write only the stop and its firmness. Copy every other value from what was just read.
 - Running anything that writes to a connected base needs the owner's go-ahead, with the wheel centred and hands off.
   `dotnet run --project test -- read` is read-only and always fine.
@@ -30,7 +30,7 @@ A limit set inside the wheel's current position can stop the force feedback unti
 1. `dotnet build plugin -c Release` gives 0 warnings. It needs SimHub installed; for another folder add `-p:SimHub=<folder>\`.
 2. `dotnet run --project test` ends with `ALL OK`, with a check added for each changed rule. It needs no hardware.
 3. `plugin/bin/Release/net48/AcrSteerLock.dll` is copied to `dist/` if plugin code changed: users install that file.
-4. The report says what was tried on a real base and in the game, and what wasn't. The README's status note matches.
+4. The report says what was tried on a real base and in the game, and what wasn't. The README's status note and known issues match.
 
 To release: finish the list above, then push a tag such as `v0.1.0` with the owner's go-ahead.
 `.github/workflows/release.yml` publishes the zip with the committed `dist/` DLL. `v0.*` is marked as a pre-release.

@@ -10,7 +10,7 @@ Assetto Corsa Rally runs on Unreal Engine 5.6. Found with UE4SS 4.0.0 (`30afe5ff
 - The game's menu shows another number for some cars (Alpine: 1152 in the menu, 900 from `SteerLock`). `SteerLock` is the one used.
 
 Expected half angles: Skoda Fabia RS Rally2 270, Hyundai i20 N 226, Lancia Stratos 598, Mini 420.
-They were read from the game's files, not yet compared with the mod's output while driving.
+The first three match what the mod reported in the game. The Mini comes from the game's files only.
 
 ## The file
 

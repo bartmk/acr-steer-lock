@@ -30,16 +30,6 @@ namespace AcrSteerLock
             firmPanel.Children.Add(firm);
             panel.Children.Add(firmPanel);
 
-            panel.Children.Add(new TextBlock { Text = "Extra degrees past the car's angle (0 to 90)", Margin = new Thickness(0, 12, 0, 4) });
-            var extra = new TextBox { Width = 160, HorizontalAlignment = HorizontalAlignment.Left, Text = s.ExtraDegrees.ToString() };
-            extra.LostFocus += (a, b) =>
-            {
-                int v;
-                if (int.TryParse(extra.Text, out v) && v >= 0 && v <= 90) { s.ExtraDegrees = v; plugin.Save(); }
-                else extra.Text = s.ExtraDegrees.ToString();
-            };
-            panel.Children.Add(extra);
-
             panel.Children.Add(new TextBlock { Text = "Cars seen so far. Type an angle in Override to use it instead; empty it to go back.", Margin = new Thickness(0, 16, 0, 4) });
             var grid = new DataGrid { AutoGenerateColumns = false, CanUserAddRows = false, CanUserDeleteRows = false, ItemsSource = s.Cars.ToList() };
             grid.Columns.Add(new DataGridTextColumn { Header = "Car", Binding = new Binding("Name"), IsReadOnly = true, Width = 260 });

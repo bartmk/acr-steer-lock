@@ -21,7 +21,6 @@ namespace AcrSteerLock
     {
         public bool Enabled = true;
         public int? Firmness;       // null: the firmest the base has
-        public int ExtraDegrees = 0;
         public List<CarEntry> Cars = new List<CarEntry>();
         /// <summary>By base name. An entry is there while that base holds one of our stops.</summary>
         public Dictionary<string, OriginalStop> Originals = new Dictionary<string, OriginalStop>();
@@ -48,12 +47,12 @@ namespace AcrSteerLock
         }
     }
 
-    public class Telemetry { public bool Valid; public double SpeedKmh; public string CarModel; }
+    public class Telemetry { public bool Valid; public string CarModel; }
 
     /// <summary>When to set and restore the stop. Knows no brand of wheel base and touches no files or USB itself.</summary>
     public class Controller
     {
-        const double CentreDegrees = 20, StandstillKmh = 1;
+        const double RestoreMargin = 20;
         const int MaxOverwrites = 3;
         static readonly TimeSpan CheckEvery = TimeSpan.FromSeconds(5), SafeFor = TimeSpan.FromSeconds(1);
 
@@ -113,7 +112,7 @@ namespace AcrSteerLock
                 return;
             }
 
-            int want = car.Override ?? car.Angle + settings.ExtraDegrees;
+            int want = car.Override ?? car.Angle;
             if (stageKey != car.Asset || target != want)
             {
                 stageKey = car.Asset; target = want; Car = car.Name;
@@ -140,9 +139,10 @@ namespace AcrSteerLock
                 if (++overwrites > MaxOverwrites) { GiveUp("Another program, such as the base's own software, keeps changing the stop. Not setting it again on this stage"); return; }
             }
 
-            // Moving the stop inside the wheel's position can kill force feedback: only standing still and centred.
-            bool safe = t.Valid && Math.Abs(t.SpeedKmh) < StandstillKmh && Math.Abs(wheel.WheelDegrees()) < CentreDegrees;
-            if (!safe) { safeSince = DateTime.MaxValue; Status = "Waiting to set " + angle + "°: stand still with the wheel centred"; return; }
+            // A stop set inside the wheel's position can kill force feedback: only with the wheel less than half way
+            // to the new stop. Also while driving: a wheel left turned by the last car is often straight only then.
+            if (Math.Abs(wheel.WheelDegrees()) >= angle / 4.0)
+            { safeSince = DateTime.MaxValue; Status = "Waiting to set " + angle + "°: turn the wheel to the centre"; return; }
             if (safeSince == DateTime.MaxValue) safeSince = now;
             if (now - safeSince < SafeFor) return;
 
@@ -179,7 +179,7 @@ namespace AcrSteerLock
             if (s.Angle == o.LastWritten)
             {
                 int angle = Math.Max(90, Math.Min(o.Angle, s.MaxAngle));
-                if (Math.Abs(wheel.WheelDegrees()) > angle / 2.0 - CentreDegrees) { Status = "Waiting to restore " + angle + "°: centre the wheel"; return; }
+                if (Math.Abs(wheel.WheelDegrees()) > angle / 2.0 - RestoreMargin) { Status = "Waiting to restore " + angle + "°: centre the wheel"; return; }
                 wheel.WriteStop(angle, o.Firmness);
                 if (wheel.Read().Angle != angle) { Status = "WARNING: the base didn't accept the restored stop"; return; }
                 Status = "Restored to " + angle + "°";

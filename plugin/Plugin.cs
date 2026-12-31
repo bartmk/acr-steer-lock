@@ -48,7 +48,7 @@ namespace AcrSteerLock
         {
             var d = data.NewData;
             bool valid = data.GameRunning && d != null && data.GameName == "AssettoCorsaRally";
-            telemetry = new Telemetry { Valid = valid, SpeedKmh = valid ? d.SpeedKmh : 0, CarModel = valid ? d.CarModel : null };
+            telemetry = new Telemetry { Valid = valid, CarModel = valid ? d.CarModel : null };
             telemetryAt = DateTime.UtcNow;
         }
 

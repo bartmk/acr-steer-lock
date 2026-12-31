@@ -67,25 +67,8 @@ Close the game and SimHub, then delete `AcrSteerLock.dll`, the mod folder and `%
 ## Add another wheel base
 
 The game mod, the SimHub plugin, its page and the safety rules know no brand. Only one class per base does.
-
-| Part | Job |
-|---|---|
-| `mod/` | Reads the car's angle in the game and writes it to a file |
-| `plugin/Plugin.cs`, `SettingsView.cs` | SimHub side: telemetry, settings page |
-| `plugin/Controller.cs` | Decides when to set and restore the stop |
-| `plugin/Bases/IWheelBase.cs` | What a base must do, and the list of bases |
-| `plugin/Bases/SimagicAlphaEvo.cs` | The Simagic Alpha EVO |
-| `plugin/Bases/Hid.cs` | USB HID helpers any base can use |
-
-1. Add a class in `plugin/Bases/` that implements `IWheelBase`: find the base, read the stop, read the wheel position, write the stop.
-2. Add it to `WheelBases.All` in `IWheelBase.cs`.
-3. Run `dotnet run --project test -- read` and compare the result with the base's own software before you write anything.
-
-The base must let a program read and change its stop, or its rotation range if that is all it has. If it has no firmness
-setting, return an empty `FirmnessLevels`. Check what the base does when the limit changes: on some, a limit
-inside the wheel's current position stops the force feedback.
-
-The mod's file is one line, `car|<id>|<name>|<degrees to one side>|end` or `none|end`, so other programs can use it too.
+[docs/add-wheel-base.md](docs/add-wheel-base.md) has the steps, for people and coding agents.
+Agents start at [AGENTS.md](AGENTS.md).
 
 ## Build and test
 

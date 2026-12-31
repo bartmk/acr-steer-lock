@@ -12,7 +12,7 @@ One class in `plugin/Bases/` that implements `IWheelBase`. The contract is in th
    follows the wheel to both sides.
 3. **Write `WriteStop`.** Done when, with the owner's go-ahead and the wheel centred, one write changes only the stop and firmness,
    `Read` shows it, the wheel stops there, and writing the old values puts everything back.
-4. **Finish**: the "Done means" list in [AGENTS.md](../AGENTS.md), the base added to the README's supported list, and a
+4. **Finish**: the "Done means" list in [AGENTS.md](../AGENTS.md), the README changed to name the base in your copy, and a
    `docs/<base>.md` with the protocol, its source, and the model and firmware it was checked on.
 
 ## Cases to handle

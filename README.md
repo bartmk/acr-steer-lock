@@ -1,9 +1,9 @@
-# ACR Steer Lock
+# ACR Steer Lock for Simagic Alpha EVO
 
-Sets the hard stop of your wheel base to the real steering angle of the car you drive in
+Sets the hard stop of a **Simagic Alpha EVO** wheel base to the real steering angle of the car you drive in
 **Assetto Corsa Rally**. The base makes the stop, so the game's own soft lock can stay off.
 
-**Supported bases:** Simagic Alpha EVO. [Others can be added](#add-another-wheel-base).
+**Only for the Simagic Alpha EVO.** Other bases are not supported or tested. [Have another one?](#other-wheel-bases)
 
 > **Status: early.** Tried in the game with one Alpha EVO and six cars. See the [known issues](#known-issues).
 
@@ -96,11 +96,17 @@ The plugin:
 
 Close the game and SimHub, then delete `AcrSteerLock.dll`, the mod folder and `%LOCALAPPDATA%\AcrSteerLock`.
 
-## Add another wheel base
+## Other wheel bases
 
-The game mod, the SimHub plugin, its page and the safety rules know no brand. Only one class per base does.
-[docs/add-wheel-base.md](docs/add-wheel-base.md) has the steps, for people and coding agents.
-Agents start at [AGENTS.md](AGENTS.md).
+Not supported, and none are planned here. The code is split so that you can add your own base on your own PC, for example with a
+coding agent such as Claude Code. You need the base connected, because every step has to be checked on it.
+
+1. Clone this repo and open it in your agent. It starts from [AGENTS.md](AGENTS.md).
+2. Ask it: `Add support for my <brand and model>, following docs/add-wheel-base.md`
+3. Let it only read from the base first. Allow a write only with the wheel centred and your hands off it.
+
+[docs/other-bases.md](docs/other-bases.md) has what is publicly known about Moza, Fanatec, Simucube, Thrustmaster and Logitech.
+Some of them may not work this way at all.
 
 ## Build and test
 

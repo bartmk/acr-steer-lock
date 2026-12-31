@@ -32,5 +32,8 @@ A limit set inside the wheel's current position can stop the force feedback unti
 3. `plugin/bin/Release/net48/AcrSteerLock.dll` is copied to `dist/` if plugin code changed: users install that file.
 4. The report says what was tried on a real base and in the game, and what wasn't. The README's status note matches.
 
+To release: finish the list above, then push a tag such as `v0.1.0` with the owner's go-ahead.
+`.github/workflows/release.yml` publishes the zip with the committed `dist/` DLL. `v0.*` is marked as a pre-release.
+
 The plugin is C# 7.3 on .NET Framework 4.8, because SimHub loads it. Keep it free of extra packages: it ships as one DLL.
 Keep personal names, emails and local user paths out of the files; the repo is public.

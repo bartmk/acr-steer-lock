@@ -27,17 +27,19 @@ The plugin:
 
 ## What you need
 
-- A supported wheel base. For the Simagic Alpha EVO: USB ID `3670:0500`.
+- A supported wheel base. For the Simagic Alpha EVO: USB ID `3670:0500`. To see yours: Device Manager > the base >
+  Properties > Details > Hardware Ids (`VID_3670&PID_0500`).
 - Assetto Corsa Rally with UE4SS installed. Developed with UE4SS 4.0.0 (`30afe5ff`).
 - SimHub. Developed with 9.13.9.
 
 ## Install
 
-Close the game and SimHub first.
+Download the zip from [Releases](../../releases). Before you extract it, right-click it > Properties > **Unblock** if that is shown,
+or Windows may keep SimHub from loading the plugin. Then close the game and SimHub.
 
 1. Copy the folder `mod\AcrSteerLock` to
    `...\Assetto Corsa Rally\acr\Binaries\Win64\ue4ss\Mods\`
-2. Copy `dist\AcrSteerLock.dll` to the SimHub folder, usually `C:\Program Files (x86)\SimHub\`
+2. Copy `AcrSteerLock.dll` (in the repo: `dist\`) to the SimHub folder, usually `C:\Program Files (x86)\SimHub\`
 3. Create the folder `%LOCALAPPDATA%\AcrSteerLock`. The mod can't create it itself.
 4. Start SimHub and enable **ACR Steer Lock** when it reports a new plugin.
 5. In the game's wheel settings, turn **soft lock off** and set the wheel rotation to the same value as in the base's software (SimPro for Simagic).

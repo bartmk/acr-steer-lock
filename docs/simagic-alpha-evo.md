@@ -1,6 +1,10 @@
 # Simagic Alpha EVO
 
 USB `3670:0500`, interface 0. Layout from [simagic-ff](https://github.com/JacKeTUs/simagic-ff), compared with SimPro 3.2.7 on one base.
+simagic-ff treats `3670:0501` and `3670:0502` as Alpha EVO bases too. They are not enabled here, because nobody has checked them:
+do steps 2 and 3 of [add-wheel-base.md](add-wheel-base.md) on a real one, then accept its ID in `SimagicAlphaEvo.Find`.
+Older Alpha bases (`0483:0522`) are a different device there and are not covered by this page.
+
 All reports are 64 bytes (a larger read buffer fails with error 121). Numbers are little-endian.
 
 **Status**, feature report `0x81`:

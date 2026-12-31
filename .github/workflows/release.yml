@@ -1,0 +1,27 @@
+# Pushing a tag such as v0.1.0 tests the rules, zips dist/ and mod/, and publishes a GitHub release.
+# The DLL is the one committed in dist/: building it needs SimHub's own DLLs, which can't be here.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet run --project test
+      - run: Compress-Archive dist/AcrSteerLock.dll, mod, README.md, LICENSE "AcrSteerLock-$env:GITHUB_REF_NAME.zip"
+      - run: |
+          $options = @('--generate-notes', '--verify-tag')
+          if ($env:GITHUB_REF_NAME -like 'v0.*') { $options += '--prerelease' }
+          gh release create $env:GITHUB_REF_NAME "AcrSteerLock-$env:GITHUB_REF_NAME.zip" @options
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -18,7 +18,7 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - run: dotnet run --project test
-      - run: Compress-Archive dist/AcrSteerLock.dll, mod, README.md, LICENSE "AcrSteerLock-$env:GITHUB_REF_NAME.zip"
+      - run: Compress-Archive Install.cmd, install.ps1, dist/AcrSteerLock.dll, mod, README.md, LICENSE "AcrSteerLock-$env:GITHUB_REF_NAME.zip"
       - run: |
           $options = @('--verify-tag', '--notes', "Install steps and known issues are in the [README](https://github.com/$env:GITHUB_REPOSITORY/blob/$env:GITHUB_REF_NAME/README.md).")
           if ($env:GITHUB_REF_NAME -like 'v0.*') { $options += '--prerelease' }

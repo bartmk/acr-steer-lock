@@ -13,7 +13,7 @@ Sets the hard stop of a **Simagic Alpha EVO** wheel base to the real steering an
 |---|---|
 | Wheel base | Simagic Alpha EVO, USB ID `3670:0500` (Device Manager > the base > Properties > Details > Hardware Ids) |
 | Game | Assetto Corsa Rally on Steam |
-| [UE4SS v4.0.0](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0) | Free. Loads mods into the game. Take `UE4SS_v4.0.0.zip`, not the `zDEV` one |
+| [UE4SS v4.0.0](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0) | Free. Loads mods into the game. The installer can get it for you |
 | [SimHub](https://www.simhubdash.com/) | Must be running while you play. Tried with 9.13.9 |
 | ACR Steer Lock | The zip from [Releases](../../releases) |
 
@@ -21,16 +21,29 @@ No other mods are needed.
 
 ## Install
 
-Close the game and SimHub first. For each downloaded zip: right-click > Properties > **Unblock** if shown, then extract it.
-Without that, Windows may keep SimHub from loading the plugin.
+1. Install [SimHub](https://www.simhubdash.com/) if you don't have it, and close it and the game. Switch the base on.
+2. Right-click the downloaded zip > Properties > **Unblock** if shown, then extract all of it.
+3. Double-click **`Install.cmd`** and follow what it says.
+4. Start SimHub and enable **ACR Steer Lock** when it reports a new plugin.
+5. Set the rotation to the same large value, such as 1440°, in SimPro and in the game. In the game, turn **soft lock off**.
+
+The installer checks the base by reading from it and never writes to it. It finds SimHub and the game, offers to download UE4SS if it is
+missing, and copies the files. Run it again to update. To only check and change nothing, run `Install.cmd -CheckOnly` from a
+command prompt.
+
+<details><summary>Install by hand instead</summary>
+
+Close the game and SimHub, and unblock each downloaded zip before you extract it. Otherwise Windows may keep SimHub from loading the plugin.
 
 1. **UE4SS** (skip this if you already have it). In Steam: right-click the game > Manage > Browse local files, then open
-   `acr\Binaries\Win64`. Copy `dwmapi.dll` and the `ue4ss` folder from the UE4SS zip there, next to `acr.exe`.
+   `acr\Binaries\Win64`. Copy `dwmapi.dll` and the `ue4ss` folder from `UE4SS_v4.0.0.zip` (not the `zDEV` one) there, next to `acr.exe`.
 2. **Game mod.** Copy `mod\AcrSteerLock` from this project's zip into `ue4ss\Mods`.
 3. **SimHub plugin.** Copy `AcrSteerLock.dll` into the SimHub folder, usually `C:\Program Files (x86)\SimHub`.
 4. **Data folder.** Press Win+R, paste `cmd /c mkdir "%LOCALAPPDATA%\AcrSteerLock"` and press Enter.
-5. **SimHub.** Start it and enable **ACR Steer Lock** when it reports a new plugin.
-6. **Settings.** Set the rotation to the same large value, such as 1440°, in SimPro and in the game. In the game, turn **soft lock off**.
+
+Then do steps 4 and 5 above.
+
+</details>
 
 ## Use
 
@@ -62,6 +75,7 @@ The plugin:
 | What you see | What to do |
 |---|---|
 | Force feedback is gone | Switch the base off and on, and untick the plugin's checkbox |
+| `No supported wheel base found` | Run `Install.cmd -CheckOnly`. It shows the USB ID it found |
 | "Waiting for a car" while on a stage | Look for `[AcrSteerLock]` lines in `ue4ss\UE4SS.log` |
 | "the game mod isn't reporting" | Check that the mod folder and `%LOCALAPPDATA%\AcrSteerLock` exist |
 | "keeps changing the stop" | Another program, such as the base's own software, is setting the hard stop |

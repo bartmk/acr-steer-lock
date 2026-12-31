@@ -38,6 +38,7 @@ throwaway folders that hold empty `SimHubWPF.exe` and `acr.exe` files.
 
 To release: finish the list above, then push a tag such as `v0.1.0` with the owner's go-ahead.
 `.github/workflows/release.yml` publishes the zip with the committed `dist/` DLL. `v0.*` is marked as a pre-release.
+Once the zip is up, change the version in the README's download links (three places).
 
 The plugin is C# 7.3 on .NET Framework 4.8, because SimHub loads it. Keep it free of extra packages: it ships as one DLL.
 Keep personal names, emails and local user paths out of the files; the repo is public.

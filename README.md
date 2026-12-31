@@ -3,6 +3,10 @@
 Sets the hard stop of a **Simagic Alpha EVO** wheel base to the real steering angle of the car you drive in
 **Assetto Corsa Rally**. The base makes the stop, so the game's own soft lock can stay off.
 
+## [⬇ Download v0.1.1 (zip)](https://github.com/bartmk/acr-steer-lock/releases/download/v0.1.1/AcrSteerLock-v0.1.1.zip)
+
+Then follow the [install steps](#install): unblock, extract, double-click `Install.cmd`. [All versions](https://github.com/bartmk/acr-steer-lock/releases)
+
 **Only for the Simagic Alpha EVO.** Other bases are not supported or tested. [Have another one?](#other-wheel-bases)
 
 > **Status: early.** Tried in the game with one Alpha EVO and six cars. See the [known issues](#known-issues).
@@ -15,14 +19,14 @@ Sets the hard stop of a **Simagic Alpha EVO** wheel base to the real steering an
 | Game | Assetto Corsa Rally on Steam |
 | [UE4SS v4.0.0](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0) | Free. Loads mods into the game. The installer can get it for you |
 | [SimHub](https://www.simhubdash.com/) | Must be running while you play. Tried with 9.13.9 |
-| ACR Steer Lock | The zip from [Releases](../../releases) |
+| ACR Steer Lock | [Download the zip](https://github.com/bartmk/acr-steer-lock/releases/download/v0.1.1/AcrSteerLock-v0.1.1.zip) |
 
 No other mods are needed.
 
 ## Install
 
 1. Install [SimHub](https://www.simhubdash.com/) if you don't have it, and close it and the game. Switch the base on.
-2. Right-click the downloaded zip > Properties > **Unblock** if shown, then extract all of it.
+2. [Download the zip](https://github.com/bartmk/acr-steer-lock/releases/download/v0.1.1/AcrSteerLock-v0.1.1.zip). Right-click it > Properties > **Unblock** if shown, then extract all of it.
 3. Double-click **`Install.cmd`** and follow what it says.
 4. Start SimHub and enable **ACR Steer Lock** when it reports a new plugin.
 5. Set the rotation to the same large value, such as 1440°, in SimPro and in the game. In the game, turn **soft lock off**.

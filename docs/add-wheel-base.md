@@ -17,8 +17,8 @@ One class in `plugin/Bases/` that implements `IWheelBase`. The contract is in th
 
 ## Cases to handle
 
-- **Only a rotation range, no separate stop:** use the range as the stop. `MaxAngle` is then the largest range the base takes, not
-  the current one. If the wheel's axis scales with the range, `WheelDegrees` must use the current range.
+- **Only a rotation range, no separate stop:** first check whether changing it rescales the steering in the game. If it does, this
+  project can't use it as it is: see [other-bases.md](other-bases.md). If it doesn't, `MaxAngle` is the largest range the base takes.
 - **No firmness setting:** return an empty `FirmnessLevels`. `Firmness` is always 0, and the setting is hidden.
 - **Firmness as a percentage:** offer a few named levels, softest first, and have `Read` return the nearest one.
   The controller compares levels, so a written level must read back as the same level.
@@ -26,8 +26,4 @@ One class in `plugin/Bases/` that implements `IWheelBase`. The contract is in th
 
 ## Starting points
 
-Found in open-source projects, not tried here:
-
-- Moza: serial commands `limit`, `max-angle`, `soft-limit-strength` and `soft-limit-stiffness` in
-  [boxflat's serial.yml](https://github.com/Lawstorant/boxflat/blob/main/data/serial.yml)
-- Fanatec: `range` in [hid-fanatecff](https://github.com/gotzl/hid-fanatecff), a Linux driver
+[other-bases.md](other-bases.md) lists what open-source projects know about Moza, Fanatec, Simucube, Thrustmaster and Logitech.

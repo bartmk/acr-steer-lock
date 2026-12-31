@@ -7,6 +7,39 @@ Sets the hard stop of your wheel base to the real steering angle of the car you 
 
 > **Status: early.** Tried in the game with one Alpha EVO and six cars. See the [known issues](#known-issues).
 
+## What you need
+
+| | |
+|---|---|
+| Wheel base | Simagic Alpha EVO, USB ID `3670:0500` (Device Manager > the base > Properties > Details > Hardware Ids) |
+| Game | Assetto Corsa Rally on Steam |
+| [UE4SS v4.0.0](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0) | Free. Loads mods into the game. Take `UE4SS_v4.0.0.zip`, not the `zDEV` one |
+| [SimHub](https://www.simhubdash.com/) | Must be running while you play. Tried with 9.13.9 |
+| ACR Steer Lock | The zip from [Releases](../../releases) |
+
+No other mods are needed.
+
+## Install
+
+Close the game and SimHub first. For each downloaded zip: right-click > Properties > **Unblock** if shown, then extract it.
+Without that, Windows may keep SimHub from loading the plugin.
+
+1. **UE4SS** (skip this if you already have it). In Steam: right-click the game > Manage > Browse local files, then open
+   `acr\Binaries\Win64`. Copy `dwmapi.dll` and the `ue4ss` folder from the UE4SS zip there, next to `acr.exe`.
+2. **Game mod.** Copy `mod\AcrSteerLock` from this project's zip into `ue4ss\Mods`.
+3. **SimHub plugin.** Copy `AcrSteerLock.dll` into the SimHub folder, usually `C:\Program Files (x86)\SimHub`.
+4. **Data folder.** Press Win+R, paste `cmd /c mkdir "%LOCALAPPDATA%\AcrSteerLock"` and press Enter.
+5. **SimHub.** Start it and enable **ACR Steer Lock** when it reports a new plugin.
+6. **Settings.** Set the rotation to the same large value, such as 1440°, in SimPro and in the game. In the game, turn **soft lock off**.
+
+## Use
+
+1. Start SimHub, then the game, and load a stage.
+2. Straighten the wheel for a second or two. The plugin's page in SimHub shows `Stop set to 540°`, or what it is waiting for.
+
+That's all: each car gets its own stop, and your original one comes back when you quit.
+On the plugin's page you can change the firmness, or type your own angle for a car and press Enter.
+
 ## How it works
 
 1. A small [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) Lua mod reads `SteerLock` from your car's data. It only reads.
@@ -23,33 +56,6 @@ The plugin:
 - sets the stop again if the base's own software overwrites it, and gives up with a warning if that keeps happening on a stage
 - puts your original stop back when you close the game or SimHub
 - remembers each car's angle, and uses it if the mod stops working after a game update
-
-## What you need
-
-- A supported wheel base. For the Simagic Alpha EVO: USB ID `3670:0500`. To see yours: Device Manager > the base >
-  Properties > Details > Hardware Ids (`VID_3670&PID_0500`).
-- Assetto Corsa Rally with UE4SS installed. Developed with UE4SS 4.0.0 (`30afe5ff`).
-- SimHub. Developed with 9.13.9.
-
-## Install
-
-Download the zip from [Releases](../../releases). Before you extract it, right-click it > Properties > **Unblock** if that is shown,
-or Windows may keep SimHub from loading the plugin. Then close the game and SimHub.
-
-1. Copy the folder `mod\AcrSteerLock` to
-   `...\Assetto Corsa Rally\acr\Binaries\Win64\ue4ss\Mods\`
-2. Copy `AcrSteerLock.dll` (in the repo: `dist\`) to the SimHub folder, usually `C:\Program Files (x86)\SimHub\`
-3. Create the folder `%LOCALAPPDATA%\AcrSteerLock`. The mod can't create it itself.
-4. Start SimHub and enable **ACR Steer Lock** when it reports a new plugin.
-5. In the game's wheel settings, turn **soft lock off** and set the wheel rotation to the same value as in the base's software (SimPro for Simagic).
-
-## Use
-
-1. Start a stage and centre the wheel for a few seconds.
-2. The plugin's page in SimHub shows `Stop set to 540°`, or what it is waiting for.
-
-On the same page you can change the firmness, or type your own angle for a car and press Enter.
-The angle can't be larger than the rotation range set in the base's software.
 
 ## If something goes wrong
 

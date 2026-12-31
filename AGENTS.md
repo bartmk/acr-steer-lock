@@ -6,6 +6,7 @@ Data flow: `mod/` (UE4SS Lua, in the game) → `%LOCALAPPDATA%\AcrSteerLock\stat
 ## Read first, by task
 
 - Adding or changing a wheel base: [docs/add-wheel-base.md](docs/add-wheel-base.md)
+- What is known about Moza, Fanatec, Simucube, Thrustmaster and Logitech: [docs/other-bases.md](docs/other-bases.md)
 - The mod reports no car or a wrong angle, or the game was updated: [docs/game-data.md](docs/game-data.md)
 - Bytes sent to or read from the Simagic Alpha EVO: [docs/simagic-alpha-evo.md](docs/simagic-alpha-evo.md)
 
